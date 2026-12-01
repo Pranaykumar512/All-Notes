@@ -1,0 +1,309 @@
+OOPS:
+
+
+--> OOPS stands for Object-Oriented Programming System.
+--> It is a programming approach where we organize our program using objects and classes.
+--> Instead of writing everything as separate variables and functions, we combine data + functions together inside a class.
+
+What is a Class?
+
+--> A class is a blueprint or template for creating objects.
+
+For example:
+
+class Student {
+
+    name: string;
+    age: number;
+
+    study() {
+        console.log(this.name + " is studying");
+    }
+
+}
+
+It tells:
+
+- What data the object should have
+- What actions the object can perform
+
+
+What is an Object?
+
+--> An object is an actual instance of a class.
+
+We create an object using:
+new
+
+Example:
+
+let student1 = new Student();
+
+
+
+INHERITANCE:
+
+1. What is Inheritance?
+
+--> Inheritance is an OOPS concept where one class can acquire the properties and methods of another class.
+
+Syntax:
+
+class Parent {
+
+    // properties
+    // methods
+
+}
+
+class Child extends Parent {
+
+    // child properties
+    // child methods
+
+}
+
+Example:
+
+class Animal {
+
+    name: string;
+
+    eat() {
+        console.log(this.name + " is eating");
+    }
+
+}
+
+class Dog extends Animal {
+
+    bark() {
+        console.log(this.name + " is barking");
+    }
+
+}
+
+let dog = new Dog();
+
+dog.name = "Tommy";
+
+dog.eat();
+dog.bark();
+
+
+
+Inheritance with Constructor:
+
+class Employee {
+
+    name: string;
+
+    constructor(name: string) {
+        this.name = name;
+    }
+
+    work() {
+        console.log(this.name + " is working");
+    }
+
+}
+
+class Developer extends Employee {
+
+    code() {
+        console.log(this.name + " is writing code");
+    }
+
+}
+
+Create object:
+
+let developer = new Developer("John");
+developer.work();
+
+Constructor:
+
+--> A constructor is a special method in a class that is automatically called when we create an object.
+--> The main purpose of a constructor is to initialize the object's properties with values
+
+
+Example:
+
+class Student {
+
+    name: string;
+    age: number;
+
+    constructor() {
+
+        console.log("Constructor executed");
+
+    }
+
+}
+
+let student = new Student();
+
+Output:
+
+Constructor executed
+
+When this line executes:
+let student = new Student();
+the constructor automatically executes.
+
+We don't call it separately like:
+student.constructor();
+
+
+What is super?
+
+When a child class has its own constructor, and it extends a parent class, we use super() to call the parent constructor.
+
+EX:
+
+class Employee {
+
+    name: string;
+
+    constructor(name: string) {
+        this.name = name;
+    }
+
+}
+
+Child:
+
+class Developer extends Employee {
+
+    language: string;
+
+    constructor(name: string, language: string) {
+
+        super(name);
+
+        this.language = language;
+
+    }
+
+}
+
+
+
+POLYMORPHISM:
+
+--> In programming, it generally means the same method name can behave differently depending on the object or situation.
+
+Polymorphism Through Method Overriding:
+
+class Animal {
+
+    sound() {
+        console.log("Animal makes a sound");
+    }
+
+}
+
+class Dog extends Animal {
+
+    sound() {
+        console.log("Dog barks");
+    }
+
+}
+
+class Cat extends Animal {
+
+    sound() {
+        console.log("Cat meows");
+    }
+
+}
+
+let dog = new Dog();
+let cat = new Cat();
+
+dog.sound();
+cat.sound();
+
+Both objects are calling:
+
+sound()
+
+But the behavior is different.
+
+Dog object
+    ↓
+sound()
+    ↓
+Dog barks
+
+
+Cat object
+    ↓
+sound()
+
+
+Method Overloading:
+
+--> TypeScript does not support traditional method overloading like Java or C# where you write multiple method implementations.
+--> TypeScript supports method overload signatures with a single implementation.
+
+Example:
+
+class Calculator {
+
+    add(a: number, b: number): number;
+    add(a: number, b: number, c: number): number;
+
+    add(a: number, b: number, c?: number): number {
+
+        if (c !== undefined) {
+            return a + b + c;
+        }
+
+        return a + b;
+    }
+
+}
+
+Calling:
+
+let calculator = new Calculator();
+
+console.log(calculator.add(10, 20));
+console.log(calculator.add(10, 20, 30));
+
+Example:
+
+class Student {
+
+    display(name: string): void;
+    display(name: string, course: string): void;
+
+    display(name: string, course?: string): void {
+
+        if (course !== undefined) {
+            console.log(name + " is learning " + course);
+        }
+        else {
+            console.log("Student name: " + name);
+        }
+
+    }
+
+}
+
+Calling:
+
+let student = new Student();
+student.display("John");
+student.display("John", "TypeScript");
+
+
+Method Overloading                       	                 Method Overriding
+Usually within the same class	                              Parent and child classes
+Same method name	                                         Same method name
+Different parameter combinations	                 Child provides new implementation
+Uses overload signatures in TypeScript	                        Uses inheritance
+Associated with compile-time/static polymorphism	Associated with runtime polymorphism

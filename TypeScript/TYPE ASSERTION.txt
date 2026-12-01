@@ -1,0 +1,101 @@
+TYPE ASSERTION:
+
+--> Type Assertion is a way of telling TypeScript the type of a value when you know it better than the compiler. It does not change the actual value.
+It only tells the compiler how to treat that value.
+
+
+Why Do We Need Type Assertion?
+
+--> Sometimes TypeScript cannot determine the correct datatype.
+
+Example:
+
+let value: unknown = "Hello TypeScript";
+
+Here, value is unknown.
+
+unknown can be anything.
+
+It could be:
+
+string
+number
+boolean
+object
+
+TypeScript doesn't know.
+So we tell TypeScript, it is actually a string.
+
+
+Syntax:
+let variable = value as datatype;
+
+Example:
+
+let value: unknown = "Hello";
+let text = value as string;
+console.log(text.length);
+
+
+
+Type Assertion vs Type Annotation:
+
+Type Annotation:
+
+--> We tell the datatype while creating the variable.
+
+let name: string = "john";
+
+Type Assertion:
+
+--> The variable already exists, and you tell TypeScript how to treat it.
+
+let data: unknown = "Smith;
+let name = data as string;
+
+
+Example 1
+
+--> Without Assertion:
+
+let data: unknown = "Welcome";
+console.log(data.length);   // error
+
+--> With Assertion:
+
+let data: unknown = "Welcome";
+let result = data as string;
+console.log(result.length);
+
+
+Example 2
+
+let value: unknown = "JavaScript";
+let language = value as string;
+console.log(language.toLowerCase());
+
+
+--> Type Assertion with Objects:
+
+let person: unknown = {
+    name: "john",
+    age: 25
+};
+
+let employee = person as {
+    name: string;
+    age: number;
+};
+
+console.log(employee.name);
+
+
+Advantages:
+
+- Helps when TypeScript cannot infer the correct type.
+- Commonly used with unknown.
+- Makes code easier to write when you already know the type.
+
+
+
+

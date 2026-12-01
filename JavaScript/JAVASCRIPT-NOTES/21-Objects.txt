@@ -1,0 +1,248 @@
+//!Objects
+--> Object is a non-primitive datatype used to store data in the form of key-value pairs.
+--> A property is a key-value pair inside an object.
+--> Objects can store different datatypes.
+--> Objects are mutable.
+--> Objects are dynamic in size.
+--> Objects are widely used for representing real-world entities.
+
+//*Example:
+let student = {
+  name: "Rahul",
+  age: 25,
+  isPlaced: true
+}
+
+//!Ways to Create Objects
+
+//*1) Using Object Literal
+let bioData1 = {
+  name: "Pavan",
+  age: 27,
+  isEmployee: true,
+  hasGirlfriends: undefined,
+  hasAttitude: null,
+  skills: ["Core Java", "Singing", "Motivation"],
+  fun: () => "Core Java Trainer",
+  address: {
+    place: "Mysore",
+    pincode: 500065
+  }
+}
+
+//*2) Using Object Constructor
+let bioData2 = new Object()
+bioData2.name = "Monty"
+bioData2.age = 28
+bioData2.isEmployee = true
+bioData2.hasGirlfriends = undefined
+bioData2.hasAttitude = null
+bioData2.skills = ["Python", "Singing", "Dance"]
+bioData2.fun = () => "Python Trainer"
+bioData2.address = {
+  place: "Gulbarga",
+  pincode: 500065
+}
+
+//!Accessing Properties
+
+//*1) Dot Notation
+console.log(bioData1.name) //Pavan
+console.log(bioData2.skills) //['Python', 'Singing', 'Dance']
+console.log(bioData1.fun()) //Core Java Trainer
+console.log(bioData2.address.place) //Gulbarga
+
+//*2) Box/Bracket Notation
+console.log(bioData1["name"]) //Pavan
+console.log(bioData2["skills"]) //['Python', 'Singing', 'Dance']
+console.log(bioData1["fun"]()) //Core Java Trainer
+console.log(bioData2["address"]["place"]) //Gulbarga
+
+//*Note:
+--> If property does not exist, JavaScript returns undefined.
+--> Dot notation is commonly used.
+--> Bracket notation is useful when property name is dynamic.
+
+//!Why Box / Bracket Notation
+let simpleObj = {
+  name: "Someone",
+  age:18
+}
+for (let keys in simpleObj) {
+  console.log(keys) //name //age
+  console.log(typeof keys) //string //string
+  console.log(simpleObj[keys]) //Someone //18
+}
+//*Answer: Bracket notation is useful when property name is dynamic.
+
+//!Adding Properties
+let movie = {
+  title:"Peddi"
+}
+movie.hero = "Ramcharan"
+console.log(movie) //{title: 'Peddi', hero: 'Ramcharan'}
+
+//!Updating Properties (Mutable)
+let restaurant = {
+  name: "Mehfil",
+  food: "Biryani",
+  price:300
+}
+restaurant.name = "Pista House"
+console.log(restaurant) //{name: 'Pista House', food: 'Biryani', price: 300}
+
+//!Deleting Properties
+let vehicle = {
+  name: "Auto",
+  startPoint: "Dilsukhnagar", 
+  endPoint:"LB Nagar"
+}
+delete vehicle.name
+console.log(vehicle) //{startPoint: 'Dilsukhnagar', endPoint: 'LB Nagar'}
+
+//!Methods
+
+//!1) Object.keys(obj)
+--> Returns all keys of an object.
+--> Return type is array.
+--> Does not modify original object.
+//*Example:
+let student3 = {
+  name:"Rahul",
+  age:25,
+  city:"Hyderabad"
+}
+console.log(Object.keys(student3)) //['name','age','city']
+
+//!2) Object.values(obj)
+--> Returns all values of an object.
+--> Return type is array.
+--> Does not modify original object.
+//*Example:
+console.log(Object.values(student3)) //['Rahul',25,'Hyderabad']
+
+//!3) Object.entries(obj)
+--> Converts object into array of arrays.
+--> Each inner array contains key and value.
+--> Return type is array.
+//*Example:
+console.log(Object.entries(student3))
+//*Output
+[
+  ['name','Rahul'],
+  ['age',25],
+  ['city','Hyderabad']
+]
+
+//!4) Object.fromEntries(arr)
+--> Converts array of key-value pairs into object.
+--> Opposite of Object.entries().
+//*Example:
+let arr = [
+  ["name","Rahul"],
+  ["age",25]
+]
+console.log(Object.fromEntries(arr)) //{name:"Rahul",age:25}
+
+//!5) Object.assign(target,...sources)
+--> Used to copy or merge objects.
+--> Returns merged object.
+
+//*Example 1
+let jsClass = {
+  trainer: "Rahul"
+}
+let strength = {
+  count:20
+}
+console.log(Object.assign({}, jsClass, strength)) //{trainer: 'Rahul', count: 20}
+
+//*Example 2
+let str = "Hi"
+console.log(Object.assign({}, str)) //{0: 'H', 1: 'i'}
+
+//*Example 3
+let arr = ["Paper", "Pencil","Rock"]
+console.log(Object.assign({}, arr)) //{0: 'Paper', 1: 'Pencil', 2: 'Rock'}
+
+//*Example 4
+console.log(Object.assign({},arr,str,jsClass,strength)) //{0: 'H', 1: 'i', 2: 'Rock', trainer: 'Rahul', count: 20}
+
+//!6) Object.freeze(obj)
+--> Prevents adding new properties.
+--> Prevents updating existing properties.
+--> Prevents deleting properties.
+--> Makes object immutable.
+//*Example:
+let car = {
+  brand: "BMW",
+  color: "black",
+  price: 5000000
+}
+Object.freeze(car)
+car.topSpeed = "250km/h"
+car.color = "white"
+delete car.price
+console.log(car) //{brand: 'BMW', color: 'black', price: 5000000}
+
+//!7) Object.seal(obj)
+--> Prevents adding new properties.
+--> Prevents deleting properties.
+--> Existing properties can be updated.
+//*Example:
+let breakfast = {
+  name: "Poori",
+  qty: 4,
+  price:40
+}
+Object.seal(breakfast)
+breakfast.place = "Raghavendra"
+breakfast.qty = 5
+delete breakfast.price
+console.log(breakfast) //{name: 'Poori', qty: 5, price: 40}
+
+//!freeze() vs seal()
+
+//*Object.freeze()
+--> Cannot add properties.
+--> Cannot update properties.
+--> Cannot delete properties.
+
+//*Object.seal()
+--> Cannot add properties.
+--> Can update properties.
+--> Cannot delete properties.
+
+
+//!Checking Property Existence
+
+//!1) in Operator
+--> Returns true if property exists.
+--> Returns false if property does not exist.
+//*Example:
+let juice = {
+  fruit: "Mango",
+  price: 30,
+  sugar: "less",
+  ice:2
+}
+console.log("fruit" in juice) //true
+console.log("sugar" in juice) //true
+console.log("place" in juice) //false
+console.log("toString" in juice) //true
+
+//!2) hasOwnProperty()
+--> Checks whether property belongs to object.
+--> Returns true or false.
+//*Example:
+console.log(juice.hasOwnProperty("fruit")) //true
+console.log(juice.hasOwnProperty("sugar")) //true
+console.log(juice.hasOwnProperty("place")) //false
+console.log(juice.hasOwnProperty("toString")) //false
+
+//!Difference
+
+//*in
+-->Checks Own + Inherited Properties
+//*hasOwnProperty()
+-->Checks Only Own Properties 

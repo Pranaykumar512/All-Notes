@@ -1,0 +1,62 @@
+Optional Parameter:
+
+What is an optional parameter?
+
+--> An optional parameter is a parameter that does not have to be passed when calling a function.
+--> We use the ? symbol after the parameter name.
+
+Syntax:
+
+function functionName(parameter?: datatype) {
+
+}
+
+Example:
+
+function greet(name?: string) {
+    console.log("Hello " + name);
+}
+
+greet("john");
+greet();
+
+
+Example 2:
+
+function studentDetails(name: string, age?: number) {
+    console.log("Name:", name);
+    console.log("Age:", age);
+}
+
+studentDetails("John", 25);
+studentDetails("John");
+
+
+
+Read-only:
+
+--> Once a value is assigned, we cannot change that value later.
+--> It is mainly used with properties of objects, classes, interfaces, and types.
+
+
+Example:
+
+class Student {
+    readonly rollNumber: number;
+    constructor(rollNumber: number) {
+        this.rollNumber = rollNumber;
+    }
+
+}
+
+let student = new Student(101);
+console.log(student.rollNumber);
+
+
+Example:
+
+interface Student {
+    readonly rollNumber: number;
+    name: string;
+    age: number;
+}

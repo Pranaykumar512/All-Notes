@@ -1,0 +1,110 @@
+GENERICS
+
+
+A Generic allows us to write one function, class, or interface that works with different datatypes without losing type checking.
+
+Generic Syntax
+function functionName<T>(parameter: T): T {
+
+}
+
+--> Why Do We Use Generics?
+Write reusable code.
+Avoid creating duplicate functions or classes.
+Maintain type safety.
+Improve code readability.
+Reduce code duplication.
+
+Ex:
+
+function display<T>(value: T): T {
+    return value;
+}
+
+console.log(display<number>(100));
+console.log(display<string>("Hello"));
+console.log(display<boolean>(true));
+
+
+--> If it is type inference:
+
+function display<T>(value: T): T {
+    return value;
+}
+
+display(100);
+display("Hello");
+display(true);
+
+
+--> Multiple Generic Types:
+
+function print<T, U>(value1: T, value2: U) {
+    console.log(value1);
+    console.log(value2);
+}
+print<number, string>(10, "john");
+
+
+--> Generic Arrays:
+
+function showArray<T>(arr: T[]) {
+    console.log(arr);
+}
+
+showArray<number>([10,20,30]);
+showArray<string>(["Javascript","Typescript"]);
+showArray<boolean>([true,false]);
+
+
+
+--> Generic Objects:
+
+function printObject<T>(obj: T): T {
+    return obj;
+}
+
+let student = {
+    id:101,
+    name:"john"
+};
+
+console.log(printObject(student));
+
+
+
+--> Type Inference:
+
+- We don't always need to write <number>.
+
+function display<T>(value: T): T {
+    return value;
+}
+
+display(100);
+display("Hello");
+display(true);
+
+
+
+--> Generic Interface:
+
+interface Student<T>{
+    data:T;
+}
+
+let s1: Student<string> = {
+    data:"John"
+};
+
+
+
+--> Generic Function Returning Array:
+
+function createArray<T>(value:T):T[]{
+    return [value];
+}
+console.log(createArray<number>(10));
+
+
+

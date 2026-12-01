@@ -1,0 +1,485 @@
+//!Selectors
+-->A CSS Selector is used to select (target) one or more HTML elements so that CSS styles can be applied to them.
+
+//!Types of CSS Selectors:
+-->CSS selectors are broadly classified into the following categories:
+1) Simple Selectors
+2) Combinator Selectors
+3) Pseudo-class Selectors
+4) Pseudo-element Selectors
+5) Attribute Selectors
+
+-------------------------------------------------------------------------------------------
+
+//!Simple Selectors:
+-->Simple selectors are used to select HTML elements based on their tag name, id, class, or all elements.
+
+//!Types of Simple Selectors:
+-->The five types of simple selectors are:
+1) Element Selector
+2) ID Selector
+3) Class Selector
+4) Group Selector
+5) Universal Selector
+
+//!1. Element Selector
+-->The Element Selector is used to select HTML elements based on their tag name.
+
+//!Syntax:
+tagname{
+    property: value;
+}
+
+//!Example:
+p{
+    color: blue;
+}
+-->This rule applies to all <p> elements on the page.
+
+//!2. ID Selector
+-->The ID Selector is used to uniquely select a single HTML element.
+-->The symbol used is the hash (#).
+
+//!Syntax:
+#idName{
+    property: value;
+}
+
+//!Example:
+#header{
+    background-color: yellow;
+}
+
+//!Rules:
+-->An ID should be unique within a webpage.
+-->One HTML element should have only one ID.
+-->Multiple elements should not use the same ID.
+-->An ID name should not start with a number.
+-->An ID name should not contain spaces.
+
+//!3. Class Selector
+-->The Class Selector is used to select one or more HTML elements having the same class name.
+-->The symbol used is the dot (.).
+
+//!Syntax:
+.className{
+    property: value;
+}
+
+//!Example:
+.text{
+    color: green;
+}
+
+//!Rules:
+-->Multiple elements can share the same class name.
+-->One HTML element can have multiple class names.
+-->A class name should not start with a number.
+
+//!4. Group Selector
+-->The Group Selector is used to apply the same CSS properties to multiple selectors at once.
+-->Selectors are separated using a comma (,).
+
+//!Syntax
+selector1,
+selector2,
+selector3{
+    property: value;
+}
+
+//!Example:
+h1,
+#demo,
+.para{
+    color: red;
+}
+
+//!5. Universal Selector
+-->The Universal Selector selects all HTML elements on the page.
+-->The symbol used is the asterisk (*).
+
+//!Syntax:
+*{
+    property: value;
+}
+
+//!Example:
+*{
+    font-size:20px;
+}
+
+//!Priorities of Simple Selectors:
+1) Id
+2) Class
+3) Element
+4) Universal
+
+-------------------------------------------------------------
+
+//! Combinator Selectors
+-->They are used to select HTML elements based on the relationship between two or more elements.
+-->They help target elements depending on their parent-child or sibling relationship.
+
+//!Types of Combinator Selectors
+1) Descendant Combinator ( )
+2) Child Combinator (>)
+3) Adjacent Sibling Combinator (+)
+4) General Sibling Combinator (~)
+
+//!Tree Structure
+<section>
+│
+├── <p> Para - 1
+├── <h1> Heading - 1
+├── <p> Para - 2
+├── <p> Para - 3
+├── <h1> Heading - 2
+├── <div>
+│   ├── <p> Para - 4
+│   ├── <h1> Heading - 3
+│   └── <p> Para - 5
+├── <p> Para - 6
+└── <h1> Heading - 4
+
+//!1. Descendant Combinator Selector ( )
+--> It selects all descendant elements (direct children, grandchildren, great-grandchildren, and so on) of a specified parent element.
+-->The symbol used is a space ( ).
+
+//*Syntax
+parent child{
+    property: value;
+}
+
+//*Example
+section p{
+    color: blue;
+}
+
+//*Output
+All <p> elements inside every <section> will become blue.
+
+//!2. Child Combinator Selector (>)
+-->It selects only the direct child elements of a specified parent.
+-->It does not select nested descendants.
+-->The symbol used is greater than (>).
+
+//*Syntax
+parent > child{
+    property: value;
+}
+
+//*Example
+section > p{
+    color: blue;
+}
+
+//*Output:
+Only Paragraph 1,2,3,6 become blue.
+Paragraph 4 and Paragraph 5 are not direct children of <section>.
+
+//!3. Adjacent Sibling Combinator Selector (+)
+-->It selects the immediately next sibling of a specified element.
+-->The symbol used is plus (+).
+
+//*Syntax
+element1 + element2{
+    property: value;
+}
+
+//*Example
+h1 + p{
+    color: blue;
+}
+
+//*Output
+Only Para 2,Para 5 becomes blue because it is the immediate next sibling of <h1>.
+
+//!4. General Sibling Combinator Selector (~)
+-->It selects all sibling elements that come after a specified element.
+-->The symbol used is tilde (~).
+
+//*Syntax
+element1 ~ element2{
+    property: value;
+}
+
+//*Example
+h1 ~ p{
+    color: blue;
+}
+
+//*Output
+Both Para 2,3,5,6 become blue because they are sibling <p> elements that appear after <h1>.
+
+----------------------------------------------------------------------------
+
+//! Pseudo-class Selectors
+-->They are used to select an element based on its special state, user interaction, or position in the HTML document.
+-->Pseudo-class selectors are prefixed with a single colon (:).
+
+//!Syntax
+selector:pseudo-class{
+    property: value;
+}
+
+//!Commonly Used Pseudo-class Selectors
+:hover
+:focus
+:visited
+:active
+:first-child
+:last-child
+:nth-child()
+:checked
+:not()
+
+//!1) :hover
+-->It is used to apply styles when the user places the mouse pointer over an element.
+
+//*Example
+img:hover{
+    border:2px solid red;
+}
+
+//!2) :focus
+-->It is used to apply styles when an element receives focus.
+-->An element receives focus when the user clicks on it or navigates to it using the Tab key.
+
+//*Example
+input:focus{
+    color: purple;
+    background-color: bisque;
+}
+
+//!3) :visited
+-->It is used to style links that the user has already visited.
+-->It works only with the <a> element.
+-->By default, visited links usually appear purple (browser default).
+
+//*Example
+a:visited{
+    color:pink;
+}
+
+//!4) :active
+-->It is used to style an element while it is being activated (for example, while the mouse button is pressed).
+-->It is commonly used with links and buttons.
+-->By default, active links usually appear red (browser default).
+
+//*Example
+a:active{
+    color:green;
+}
+
+//!5) :first-child
+-->It selects the first child element of its parent.
+
+//*Example:
+div > p:first-child{
+    color:blue;
+}
+-->Only Para - 1 becomes blue.
+
+//!6) :last-child
+-->It selects the last child element of its parent.
+
+//*Example
+div > p:last-child{
+    color:orange;
+}
+-->Only Para - 10 becomes blue.
+
+//!7) :nth-child()
+-->It selects elements based on their position within the parent.
+
+//*Example
+div > p:nth-child(2){
+    color:red;
+}
+-->Selects the second child.
+
+div > p:nth-child(even){
+    color:green;
+}
+-->Select Even Elements
+
+div > p:nth-child(odd){
+    color:pink;
+}
+-->Select Odd Elements
+
+div > p:nth-child(2n){
+    color:blue;
+}
+-->Selects every second element.
+
+//!8) :checked
+-->The :checked pseudo-class selects checked radio buttons and checkboxes.
+
+//*Example
+HTML
+<label>Gender</label>
+<input type="radio" name="gender" value="male">
+<label>Male</label>
+<input type="radio" name="gender" value="female">
+<label>Female</label>
+
+CSS
+input:checked + label{
+    color:purple;
+}
+
+-->The label next to the selected radio button becomes purple.
+
+//!9) :not()
+-->It is used to exclude specific elements from a selector.
+-->It is commonly used when styles should be applied to all matching elements except one or more.
+
+//!Example
+HTML
+<ul>
+    <li>Monty</li>
+    <li>Yasin</li>
+    <li>Ajit</li>
+    <li id="exclude">Pavan</li>
+</ul>
+
+CSS
+ul > li:not(#exclude){
+    color:tomato;
+}
+
+-->All list items become pink except Pavan.
+
+---------------------------------------------------------------------------------------------
+
+//! Pseudo-element Selectors
+-->A Pseudo-element Selector is used to select and style a specific part of an HTML element instead of the entire element.
+-->Pseudo-element selectors are prefixed with a double colon (::).
+
+//!Syntax
+selector::pseudo-element{
+    property: value;
+}
+
+//!Commonly Used Pseudo-element Selectors
+::first-letter
+::first-line
+::before
+::after
+::selection
+::marker
+::placeholder
+
+//!1. ::first-letter
+-->The ::first-letter pseudo-element is used to style the first letter of a block-level element.
+
+//*Example
+p::first-letter{
+    color: red;
+    font-size: 20px;
+}
+
+//!2. ::first-line
+-->The ::first-line pseudo-element is used to style the first line of a block-level element.
+
+//*Example
+p::first-line{
+    color: purple;
+    background-color: bisque;
+}
+
+//!3. ::before
+-->The ::before pseudo-element inserts generated content before the actual content of an element.
+-->The content property is mandatory.
+
+//*Example
+p::before{
+    content: "😂 ";
+}
+
+//!4. ::after
+-->The ::after pseudo-element inserts generated content after the actual content of an element.
+-->The content property is mandatory.
+
+//*Example
+p::after{
+    content: " 🙌";
+}
+
+//!5. ::selection
+-->The ::selection pseudo-element styles the text selected by the user.
+-->By default, most browsers display selected text with a blue background and white text.
+
+//*Example
+p::selection{
+    color: pink;
+    background-color: yellow;
+}
+
+//!6. ::marker
+-->The ::marker pseudo-element is used to style the bullet or number of list items.
+
+//*Example 1
+ul > li::marker{
+    color: purple;
+}
+
+//*Example 2
+ul > li::marker{
+    content: "😘 ";
+}
+
+//!7. ::placeholder
+-->The ::placeholder pseudo-element is used to style the placeholder text inside form elements such as <input> and <textarea>.
+
+//*Example
+input::placeholder{
+    color: red;
+}
+
+----------------------------------------------------------------------------------------------
+
+//!Attribute Selectors
+-->Attribute Selectors are used to select HTML elements based on the presence of an attribute or the value of an attribute.
+-->They are enclosed within square brackets [].
+
+//!Syntax
+[attribute]{
+    property: value;
+}
+
+//!Types of Attribute Selectors
+[attribute]
+[attribute="value"]
+[attribute~="value"]
+[attribute|="value"]
+[attribute^="value"]
+[attribute$="value"]
+[attribute*="value"]
+
+//!1. [attribute]
+-->This selector selects all elements that contain the specified attribute, regardless of its value.
+
+//!Syntax
+[attribute]{
+    property: value;
+}
+
+//!Example
+[height]{
+    border:2px solid red;
+}
+
+//!2. [attribute="value"]
+-->This selector selects elements whose attribute value exactly matches the specified value.
+
+//!Syntax
+[attribute="value"]{
+    property: value;
+}
+
+//!Example:
+[height="300"]{
+    border:2px solid red;
+}

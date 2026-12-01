@@ -1,0 +1,109 @@
+//! Async & Await
+--> Async and Await are ES8 (ES2017) features.
+--> They provide a cleaner and more readable way to work with Promises.
+--> Async/Await is built on top of Promises.
+--> It helps avoid long Promise chaining using then() and catch().
+
+//! async Keyword
+--> async keyword is used before a function.
+--> An async function always returns a Promise.
+--> Even if you return a normal value, JavaScript automatically wraps it inside a Promise.
+
+//*Example:
+async function demo(){
+   return "Hello";
+}
+console.log(demo());
+
+//*Output:
+Promise { "Hello" }
+
+//! Accessing Returned Value
+async function demo(){
+   return "Hello";
+}
+demo().then((data)=>{
+   console.log(data);
+});
+
+//*Output:
+Hello
+
+//! await Keyword
+--> await keyword is used inside async functions only.
+--> It pauses the execution of the async function until the Promise is resolved or rejected.
+--> It does NOT block the entire JavaScript program.
+--> It only pauses the current async function.
+
+//*Syntax:
+await promise;
+
+//! Example Without await
+function getData(){
+   return new Promise((resolve)=>{
+      setTimeout(()=>{
+         resolve("Data Received");
+      },2000);
+   });
+
+}
+getData()
+.then((data)=>{
+   console.log(data);
+});
+
+//*Output After 2 Seconds:
+Data Received
+
+//! Example Using await
+function getData(){
+   return new Promise((resolve)=>{
+      setTimeout(()=>{
+         resolve("Data Received");
+      },2000);
+   });
+}
+
+async function fetchData(){
+   let result = await getData();
+   console.log(result);
+}
+fetchData();
+
+//*Output After 2 Seconds:
+Data Received
+
+//! Error Handling Using try...catch...finally
+--> Used to handle rejected Promises.
+--> Similar to catch() in Promise chaining.
+
+//! try Block
+--> Contains code that may throw an error.
+
+//! catch Block
+--> Executes if an error occurs inside try block.
+
+//! finally Block
+--> Executes whether error occurs or not.
+
+//*Example:
+let weather = new Promise((resolve, reject) => {
+  let isRaining = false;
+  if (isRaining) {
+    resolve("Yes, Its Raining..")
+  } else {
+    reject("No, Its not Raining")
+  }
+})
+console.log(weather)
+async function handlingWeather() {
+  try {
+    let result = await weather
+    console.log(result)
+  } catch (error) {
+    console.log(error)
+  } finally {
+    console.log("Done")
+  }
+}
+handlingWeather()

@@ -1,0 +1,83 @@
+INTERSECTION
+
+--> Intersection Type allows us to combine two or more types into a single type. The new type contains all the properties from all the combined types.
+
+
+Syntax:
+
+type NewType = Type1 & Type2;
+
+
+example 1:
+
+type Student = {
+    name: string;
+    age: number;
+};
+
+type Employee = {
+    empId: number;
+    salary: number;
+};
+
+type StudentEmployee = Student & Employee;
+
+let person: StudentEmployee = {
+    name: "John",
+    age: 22,
+    empId: 101,
+    salary: 30000
+};
+
+console.log(person);
+
+
+example 2:
+
+type Car = {
+    brand: string;
+    model: string;
+};
+
+type Insurance = {
+    policyNumber: number;
+    validTill: string;
+};
+
+type InsuredCar = Car & Insurance;
+
+let car: InsuredCar = {
+    brand: "Toyota",
+    model: "Innova",
+    policyNumber: 98765,
+    validTill: "2028"
+};
+
+
+Multiple Intersections:
+
+--> You can combine more than two types.
+
+type Student = {
+    name: string;
+};
+
+type Employee = {
+    salary: number;
+};
+
+type Address = {
+    city: string;
+};
+
+type StudentEmployeeAddress = Student & Employee & Address;
+
+let person: StudentEmployeeAddress = {
+    name: "John",
+    salary: 25000,
+    city: "Hyderabad"
+};
+
+
+
+

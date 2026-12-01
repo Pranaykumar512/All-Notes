@@ -1,0 +1,100 @@
+//! Fetch API
+--> Fetch API is used to make HTTP requests to a server.
+--> It allows JavaScript to communicate with APIs.
+--> Fetch API returns a Promise.
+--> Introduced as a modern replacement for XMLHttpRequest (XHR).
+--> Commonly used to GET, POST, PUT, PATCH, and DELETE data.
+
+//! Fetch API Flow
+Client
+   ↓
+fetch()
+   ↓
+Server/API
+   ↓
+Response
+   ↓
+.json()
+   ↓
+JavaScript Object
+
+//! Making a GET Request
+--> GET is used to retrieve data from a server.
+
+//!Fetch Using then() , catch() and finally()
+fetch("https://dummyjson.com/users")
+.then((response)=>{
+   return response.json();
+})
+.then((data)=>{
+   console.log(data);
+})
+.catch((error)=>{
+   console.log(error);
+})
+.finally(()=>{
+   console.log("Done");
+});
+
+//! Why response.json()?
+--> Data received from server is in JSON format.
+--> response.json() converts JSON into JavaScript object.
+--> response.json() also returns a Promise.
+
+//! Fetch Using Async/Await
+async function getUsers(){
+   try{
+      let response = await fetch(
+         "https://dummyjson.com/users"
+      );
+      let data = await response.json();
+      console.log(data);
+   }
+   catch(error){
+      console.log(error);
+   }
+   finally{
+       console.log("Done");
+   }
+}
+getUsers();
+
+//! Fetching and Displaying API Data in HTML
+--> After fetching data from an API, we can display it dynamically inside HTML elements.
+--> The API response is converted into a JavaScript object using response.json().
+--> We can loop through the data using forEach() and create HTML dynamically.
+--> innerHTML is commonly used to insert fetched data into the webpage.
+
+//! Example: Fetch Recipes and Display in Table
+let fetchData = async () => {
+  try {
+    let response = await fetch("https://dummyjson.com/recipes");
+    let { recipes } = await response.json();
+
+    console.log(recipes);
+
+    let tbody = document.getElementById("tbody1");
+
+    recipes.forEach((item) => {
+      tbody.innerHTML += `
+      <tr>
+        <td>${item.id}</td>
+        <td>${item.name}</td>
+        <td>${item.cuisine}</td>
+        <td>${item.ingredients}</td>
+        <td>${item.instructions}</td>
+        <td>
+          <img src="${item.image}" alt="${item.name}" height="200" width="200">
+        </td>
+      </tr>
+      `;
+    });
+  }
+  catch(error){
+    console.log(error);
+  }
+  finally{
+    console.log("Done");
+  }
+}
+fetchData();

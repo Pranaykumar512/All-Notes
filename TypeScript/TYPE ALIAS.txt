@@ -1,0 +1,104 @@
+TYPE ALIAS:
+
+--> Type Alias is a feature in TypeScript that allows us to create a new name (alias) for an existing type.
+--> It helps us avoid repeating the same type definition multiple times.
+
+Syntax:
+
+type AliasName = ExistingType;
+
+Instead of writing,
+let student1: number | string;
+let student2: number | string;
+let employee1: number | string;
+let teacher1: number | string;
+let manager1: number | string;
+
+--> Same thing (number|string) is repeated multiple times. To avoid this we have to use type alias concept.
+
+
+Example:
+
+type Data = number | string;
+
+Now,
+let value1: Data;
+let value2: Data;
+let value3: Data;
+
+
+Example 1 :
+
+Without Type Alias,
+
+let student1: number | string;
+let student2: number | string;
+let student3: number | string;
+
+With Type Alias,
+
+type StudentID = number | string;
+
+let student1: StudentID = 101;
+let student2: StudentID = "S102";
+let student3: StudentID = 103;
+
+
+
+--> Type alias with objects:
+
+type Student = {
+    name: string;
+    age: number;
+    course: string;
+};
+
+let student1: Student = {
+    name: "John",
+    age: 22,
+    course: "TypeScript"
+};
+
+let student2: Student = {
+    name: "Smith",
+    age: 21,
+    course: "Javascript"
+};
+
+
+--> Type Alias with Functions:
+
+type Addition = (a: number, b: number) => number;
+
+let add: Addition = (x, y) => {
+    return x + y;
+};
+
+console.log(add(10, 20));
+
+
+--> Type Alias with Union:
+
+type Result = string | number | boolean;
+let value1: Result = "Pass";
+let value2: Result = 85;
+let value3: Result = true;
+
+
+--> Type Alias with Literal Types:
+
+type Direction = "Left" | "Right" | "Up" | "Down";
+let move: Direction = "Left";
+
+
+Advantages of Type Alias:
+
+- Reduces code duplication.
+- Makes code easier to read.
+- Improves code maintenance.
+- Makes complex types simple.
+- Useful for objects, arrays, functions, unions, tuples, and literal types.
+- If the type changes, update it in one place only.
+
+
+

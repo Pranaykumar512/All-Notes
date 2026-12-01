@@ -1,0 +1,127 @@
+UNION:
+
+Definition
+
+--> A Union Type allows a variable, parameter, or return value to store more than one datatype.
+
+Syntax
+let variableName: datatype1 | datatype2;
+
+Example
+let value: string | number;
+
+Here,
+
+value can store
+- String
+- Number
+
+
+
+Example 1:
+
+let id: string | number;
+id = 101;
+console.log(id);
+id = "EMP101";
+console.log(id);
+
+
+Example 2:
+
+let marks: number | string;
+marks = 95;
+console.log(marks);
+marks = "Absent";
+console.log(marks);
+
+
+Union with Three Datatypes:
+
+let data: string | number | boolean;
+data = "Smith";
+data = 24;
+data = true;
+console.log(data);
+
+
+Problem with Union Types:
+
+let value: string | number;
+value = "Hello";
+console.log(value.toUpperCase());
+
+Sometimes will work but sometimes not.
+
+
+Type Narrowing
+
+Before using string methods, first check the datatype.
+
+Example:
+
+let value: string | number;
+value = "Hello";
+
+if (typeof value === "string") {
+    console.log(value.toUpperCase());
+}
+
+
+let value: string | number;
+value = 100;
+
+if (typeof value === "number") {
+    console.log(value + 50);
+}
+
+
+Union Type in Functions:
+
+Example 1:
+
+function display(value: string | number): void {
+    console.log(value);
+}
+
+display("John");
+display(100);
+
+
+Union Return Type:
+
+A function can also return different types.
+
+function getResult(pass: boolean): string | number {
+    if (pass) {
+        return "Passed";
+    }
+    return 0;
+}
+
+console.log(getResult(true));
+console.log(getResult(false));
+
+
+Union Type with Arrays
+
+Array containing Numbers Or Strings
+
+let values: (number | string)[] = [10, 20, "Java", "TypeScript"];
+console.log(values);
+
+
+Union with Object:
+
+let employee: {
+    id: number | string
+    name: string;
+};
+
+employee = {
+    id: "EMP101",
+    name: "John"
+};
+
+console.log(employee);
+

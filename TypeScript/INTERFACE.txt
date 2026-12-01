@@ -1,0 +1,80 @@
+INTERFACE:
+
+--> Interface is a blueprint (or contract) that defines the structure of an object.
+
+It specifies:
+
+- Property names
+- Property types
+- Method names
+
+
+Example:
+
+interface Employee {
+    readonly id: number;
+    name: string;
+}
+
+
+let emp: Employee = {
+    id: 101,
+    name: "john"
+}
+
+emp.id = 200;
+
+
+
+Interface vs Type Alias
+
+Interface	                                                Type Alias
+Mainly used for object structure	   Can represent objects, primitives, unions, tuples, functions
+Supports extends	                              Uses intersection (&) to combine
+Can be reopened (declaration merging)                       Cannot be reopened
+Commonly used in OOP	                            Used for many different kinds of types
+
+
+
+Declaration Merging:
+
+interface Student {
+    name: string;
+}
+
+Later,
+
+interface Student {
+    age: number;
+}
+
+
+let student: Student = {
+    name: "john",
+    age: 21
+}
+
+- Both interfaces automatically merge.
+- Type aliases cannot do this.
+
+
+
+Interface with Methods:
+
+--> Interface can also contain methods.
+
+interface Student {
+    name: string;
+    display(): void;
+}
+
+Creating object:
+
+let student: Student = {
+    name: "Johny",
+    display() {
+        console.log("Welcome");
+    }
+}
+student.display();
+

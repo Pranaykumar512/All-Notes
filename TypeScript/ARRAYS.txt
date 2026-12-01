@@ -1,0 +1,252 @@
+ARRAYS
+
+
+What is an Array?
+
+Definition
+
+--> An Array is a collection of multiple values stored in a single variable.
+--> All the elements in an array are stored in continuous memory locations and can be accessed using their index number.
+
+
+Why Do We Need Arrays?
+
+Without an array:
+
+let mark1 = 85;
+let mark2 = 90;
+let mark3 = 75;
+let mark4 = 88;
+let mark5 = 95;
+
+What if there are 500 students?
+
+Instead of writing in this way we go for arrays.
+
+
+Characteristics of Arrays:
+
+- Stores multiple values.
+- Uses one variable.
+- Index starts from 0.
+- Can access elements quickly.
+- Size can grow dynamically.
+
+
+Array Type Annotation:
+
+--> Specifies what type of values an array can store.
+
+let names: string[] = ["hyderabad", "chennai", "bangalore"];
+let marks: number[] = [90, 80, 70];
+let status: boolean[] = [true, false, true];
+
+
+Array Declaration
+
+Method 1:
+let numbers:number[] = [10,20,30];
+
+Method 2
+let numbers:Array<number> = [10,20,30];
+let cities: Array<string> = ["Hyderabad", "Chennai"];
+
+
+Array Methods:
+
+1. push()
+
+Definition
+--> The push() method is used to add one or more elements to the end of an array.
+
+Syntax:
+array.push(element1, element2, ...);
+
+Example
+let fruits: string[] = ["Apple", "Banana"];
+fruits.push("Mango");
+console.log(fruits);
+
+
+Multiple Elements
+let numbers: number[] = [10, 20];
+numbers.push(30, 40, 50);
+console.log(numbers);
+
+
+2. pop()
+
+Definition
+--> The pop() method removes the last element from an array and returns it.
+
+Syntax:
+array.pop();
+
+Example
+let colors: string[] = ["Red", "Green", "Blue"];
+let removed = colors.pop();
+console.log(removed);
+console.log(colors);
+
+
+
+3. unshift()
+
+Definition
+--> The unshift() method adds one or more elements at the beginning of an array.
+
+Syntax
+array.unshift(element1, element2, ...);
+
+Example
+let cities: string[] = ["Delhi", "Mumbai"];
+cities.unshift("Hyderabad");
+console.log(cities);
+
+
+
+4. shift()
+
+Definition
+--> The shift() method removes the first element from an array and returns it.
+
+Syntax
+array.shift();
+
+Example
+let names: string[] = ["Ravi", "Ajay", "Kiran"];
+
+let removed = names.shift();
+console.log(removed);
+console.log(names);
+
+
+
+5. readonly (TypeScript Feature)
+
+Definition
+--> readonly is a TypeScript modifier that makes an array read-only. After creating the array, you cannot add, remove, or modify its elements.
+
+Syntax
+readonly datatype[]
+
+Example 1:
+let marks: readonly number[] = [80, 90, 100];
+console.log(marks[0]);
+
+Example 2:
+let marks: readonly number[] = [80, 90, 100];
+
+// marks.push(110);   // Error
+// marks.pop();       // Error
+// marks.shift();     // Error
+// marks.unshift(70); // Error
+// marks[0] = 50;     // Error
+
+
+
+Nested arrays:
+
+--> A nested array is an array that contains one or more arrays as its elements.
+--> Instead of storing only numbers or strings, each element itself is another array.
+
+
+Syntax
+let variableName: dataType[][] = [
+    [...],
+    [...],
+    [...]
+];
+
+
+Example 1:
+let students: string[][] = [
+    ["John", "Smith", "Kiran"],
+    ["Anu", "Sneha", "Priya"],
+    ["Joe", "David", "Peter"]
+];
+
+- Access Entire Inner Array:
+  console.log(students[0]);
+
+- Access Individual Elements
+  console.log(students[0][0]);
+
+- Replacing the element
+  students[0][1] = "Ramesh";
+
+- Add a Student into the First Inner Array
+  students[0].push("Ajay");
+
+- Add a Student into the Second Inner Array
+  students[1].push("Meghana");
+
+- Add a New Inner Array
+  students.push(["Raju", "Vinay", "Suresh"]);
+
+
+
+Nested Array Example
+
+let students: string[][] = [
+    ["Aarav", "Vihaan", "Arjun"],
+    ["Diya", "Myra", "Kiara"],
+    ["Kabir", "Reyansh", "Advik"]
+];
+
+
+1. Using for Loop
+
+for (let i = 0; i < students.length; i++) {
+
+    for (let j = 0; j < students[i].length; j++) {
+
+        console.log(students[i][j]);
+
+    }
+
+}
+
+
+2. Using for...of loop
+
+for (let group of students) {
+
+    for (let student of group) {
+
+        console.log(student);
+
+    }
+
+}
+
+
+3. Using for...Each loop
+
+students.forEach((group) => {
+
+    group.forEach((student) => {
+
+        console.log(student);
+
+    });
+
+});
+
+
+4. Using for...in loop
+
+for (let groupIndex in students) {
+
+    for (let studentIndex in students[groupIndex]) {
+
+        console.log(students[groupIndex][studentIndex]);
+
+    }
+
+} 
+
+
+
+
+

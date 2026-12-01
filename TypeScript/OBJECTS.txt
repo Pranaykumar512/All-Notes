@@ -1,0 +1,186 @@
+OBJECTS:
+
+
+What is an Object?
+
+--> An object is a non-primitive data type used to store multiple related values in the form of key-value pairs.
+--> Each value inside an object is called a property.
+
+
+Without an object:
+
+let studentName = "Aarav";
+let age = 20;
+let course = "TypeScript";
+let city = "Hyderabad";
+
+Managing multiple variables becomes difficult.
+
+
+
+Why Do We Need Objects?
+--> To store related information together.
+--> Makes the code easy to read.
+--> Easy to access and modify data.
+--> Reduces the number of variables.
+
+
+Object Syntax:
+
+let objectName = {
+    key1: value1,
+    key2: value2,
+    key3: value3
+};
+
+
+
+Object with Type Annotation:
+
+let student: {
+    name: string;
+    age: number;
+    course: string;
+} = {
+    name: "Aarav",
+    age: 21,
+    course: "TypeScript"
+};
+
+
+
+Accessing Object Properties:
+
+console.log(student.name);
+console.log(student.age);
+console.log(student.course);
+
+
+console.log(student["name"]);
+console.log(student["age"]);
+console.log(student["course"]);
+
+
+Modifying Object Properties:
+
+student.age = 22;
+console.log(student);
+
+
+Adding New Properties:
+
+student.city = "Hyderabad";
+console.log(student);
+
+
+Deleting Properties:
+
+delete student.city;
+
+
+Nested Object:
+
+let student = {
+    name: "Aarav",
+    age: 21,
+    address: {
+        city: "Hyderabad",
+        state: "Telangana",
+        pincode: 500001
+    }
+};
+
+console.log(student.address.city);
+console.log(student.address.state);
+
+
+
+Array of Objects:
+
+let students = [
+    {
+        id: 1,
+        name: "Aarav"
+    },
+    {
+        id: 2,
+        name: "Kiara"
+    },
+    {
+        id: 3,
+        name: "Vihaan"
+    }
+];
+
+console.log(students[0].name);
+console.log(students[2].id);
+
+
+
+Readonly Properties:
+
+let student: {
+    readonly id: number;
+    name: string;
+} = {
+    id: 101,
+    name: "Aarav"
+};
+
+student.name = "Vihaan";
+
+// student.id = 201; // Error
+
+
+
+Optional Properties:
+
+let employee: {
+    id: number;
+    name: string;
+    department?: string;
+} = {
+    id: 101,
+    name: "john"
+};
+
+console.log(employee);
+
+
+Object.keys():
+--> Object.keys() returns an array containing all the keys (property names) of an object.
+
+Object.values():
+--> Returns an array containing all the values of an object.
+
+Object.entries():
+--> Returns an array where each element is a key-value pair.
+
+Object.fromEntries():
+--> Converts an array of key-value pairs into an object.
+
+Object.freeze():
+--> Object.freeze() makes an object completely immutable.
+
+After freezing:
+ Cannot add properties
+ Cannot modify properties
+ Cannot delete properties
+
+
+Object.seal():
+--> Object.seal() prevents adding and deleting properties.
+
+Object.isFrozen():
+--> Checks whether an object is frozen or not.
+
+Object.isSealed():
+--> Checks whether an object is sealed.
+
+
+
+Advantages of Objects:
+
+--> Groups related data together.
+--> Easy to update properties.
+--> Improves code readability.

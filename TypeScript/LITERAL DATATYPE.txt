@@ -1,0 +1,135 @@
+LITERAL DATATYPE
+
+
+
+--> Literal Type means a data type that allows only one specific value instead of allowing all values of that type.
+
+-->> Syntax:
+
+let variableName: "value";
+
+
+Example 1 (String Literal):
+
+let course: "TypeScript";
+course = "TypeScript"; // Correct
+course = "JavaScript"; // Error
+
+
+Number Literal Type:
+
+Example:
+
+let luckyNumber: 7;
+luckyNumber = 7;
+luckyNumber = 10; // Error
+
+
+Boolean Literal Type:
+
+Example:
+
+let isLoggedIn: true;
+isLoggedIn = true;
+isLoggedIn = false; // Error
+
+
+Example:
+
+An Indian Passport,
+Country = India
+
+- It cannot suddenly become,
+USA
+
+let passportCountry: "India";
+passportCountry = "India";
+passportCountry = "USA"; // Error
+
+
+
+Example:
+
+let role: "Admin";
+role = "Admin";
+role = "Student"; // Error
+
+
+
+Literal type with union:
+
+let direction: "North" | "South" | "East" | "West";
+direction = "North"; 
+direction = "East";  
+direction = "West";  
+direction = "Up";    // Error
+
+
+Literal Type with Objects:
+
+Suppose every employee has id, name, department
+
+But department should be only HR, IT, Testing
+
+Example:
+
+let employee: {
+    id: number;
+    name: string;
+    department: "HR" | "IT" | "Testing";
+} = {
+    id: 101,
+    name: "John",
+    department: "IT"
+};
+
+
+Example:
+
+let car: {
+    brand: string;
+    fuel: "Petrol" | "Diesel" | "Electric";
+} = {
+    brand: "BMW",
+    fuel: "Electric"
+};
+
+
+
+Literal Type with Arrays:
+
+let colors: ("Red" | "Green" | "Blue")[];
+colors = ["Red", "Blue", "Green"];
+
+
+let roles: ("Admin" | "Trainer" | "Student")[];
+roles = ["Admin", "Student"];
+
+
+Literal Type with Tuple:
+
+let student: [number, string, "Pass" | "Fail"];
+student = [101, "John", "Pass"];
+
+let employee: [number, string, "HR" | "IT" | "Testing"];
+employee = [101, "Smith", "IT"];
+
+
+
+Literal Types with Interface:
+
+interface User {
+    id: number;
+    name: string;
+    role: "Admin" | "Student" | "Trainer";
+}
+
+let user: User = {
+    id: 1,
+    name: "Smith",
+    role: "Trainer"
+};
+
+
+
+

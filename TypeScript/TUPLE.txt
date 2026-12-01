@@ -1,0 +1,114 @@
+TUPLE:
+
+Definition
+
+--> A Tuple is a special type of array that stores multiple values of different data types in a fixed order.
+
+Example:
+
+Aadhaar Card:
+
+It always contains
+Name
+Age
+Gender
+
+The order never changes.
+
+Name
+Age
+Gender
+We cannot write
+
+Age
+Gender
+Name
+Similarly, a tuple follows a fixed order.
+
+
+--> Syntax:
+let variableName: [datatype1, datatype2, datatype3];
+
+Example:
+let student: [string, number, boolean];
+
+Now assign values.
+student = ["Remo", 24, true];
+
+
+
+--> Tuple with Multiple Datatypes:
+let product: [number, string, number, boolean];
+
+Assign values
+product = [1001, "Laptop", 65000, true];
+
+
+
+--> Accessing Tuple Values:
+
+Just like arrays.
+
+let student: [string, number, boolean];
+
+student = ["Remo",24,true];
+console.log(student[0]);
+console.log(student-->[1]);
+
+
+
+--> Modifying Tuple
+
+student = ["age",24];
+student[1]=25;
+console.log(student);
+
+
+--> Modifying Tuple Values:
+
+let student: [string, number];
+student = ["johnes",24];
+
+student[1]=2
+console.log(student);
+
+
+
+--> Optional Tuple Elements
+
+Sometimes a value may or may not exist.
+
+--> Syntax
+
+let student:[string,number,boolean?];
+student=["smith",24];  // Correct
+student=["smith":,24,true]; // correct
+
+
+
+--> Readonly Tuple
+
+Suppose you don't want anyone to modify tuple values.
+Use readonly.
+let student: readonly [string,number];
+
+student=["Ram",24];
+student[1]=25;
+
+
+Tuple                   vs                    Array
+Array	                                      Tuple
+Stores same datatype	             Stores different datatypes
+Order doesn't matter	                  Order matters
+Flexible size	                         Usually fixed size
+Example: string[]	                Example: [string, number]
+Mainly used for lists	        Mainly used for records with different fields
+
+
+--> Advantages of Tuples:
+Can store multiple datatypes.
+Fixed order.
+Better type safety.
+
+
+
